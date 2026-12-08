@@ -1,0 +1,41 @@
+---
+import Photo from "../Photo.astro";
+import { hotel } from "../../i18n/es/hotel";
+import { photos, alts } from "../../data/photos";
+---
+
+<section id="restaurante" class="scroll-mt-24 md:scroll-mt-56 bg-stone">
+  <div class="parallax-frame relative h-[70vh] min-h-[28rem]">
+    <Photo
+      src={photos.puente}
+      alt={alts.puente}
+      class="parallax-img h-full w-full object-cover"
+      pictureClass="absolute inset-0 block h-full w-full"
+      layout="full-width"
+      widths={[800, 1200, 1800]}
+      sizes="100vw"
+    />
+  </div>
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
+    <div>
+      <p class="label text-olive">{hotel.restaurant.kicker}</p>
+      <h2 class="mt-3 font-display text-5xl leading-[0.95] md:text-7xl">{hotel.restaurant.title}</h2>
+      <p class="label mt-6 text-rust">{hotel.restaurant.name}</p>
+      <p class="mt-4 text-lg leading-relaxed">{hotel.restaurant.body}</p>
+      <p class="mt-4 leading-relaxed text-iron/85">{hotel.restaurant.menu}</p>
+    </div>
+    <div class="grid gap-6">
+      <Photo src={photos.terraza} alt={alts.terraza} class="w-full object-cover" widths={[640, 960]} sizes="(min-width: 768px) 40vw, 100vw" />
+      <Photo src={photos.sabores} alt={alts.sabores} class="w-full object-cover" widths={[640, 1200]} sizes="(min-width: 768px) 40vw, 100vw" />
+    </div>
+  </div>
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 pb-20 md:grid-cols-[0.8fr_1.2fr] md:px-8 md:pb-28">
+    <Photo src={photos.buffet} alt={alts.buffet} class="h-full w-full object-cover" widths={[480, 800]} sizes="(min-width: 768px) 30vw, 100vw" />
+    <div>
+      <h3 class="font-display text-4xl">{hotel.restaurant.cafeTitle}</h3>
+      <p class="mt-4 leading-relaxed">{hotel.restaurant.cafe}</p>
+      <p class="mt-4 leading-relaxed text-iron/85">{hotel.restaurant.breakfast}</p>
+      <p class="mt-4 text-iron/75">{hotel.restaurant.bookTable}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import { getImage } from "astro:assets";
+import MuralTour from "../islands/MuralTour";
+import { hotel } from "../../i18n/es/hotel";
+import { photos, alts } from "../../data/photos";
+
+const image = await getImage({
+  src: photos.fachada,
+  format: "webp",
+  width: 1665,
+  quality: 80,
+});
+
+const stops = hotel.mural.stops.map((stop) => ({ ...stop }));
+---
+
+<section id="mural" class="scroll-mt-24 md:scroll-mt-56 bg-iron text-stone">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-[1fr_1fr] md:px-8 md:py-28">
+    <div>
+      <p class="label text-mustard">{hotel.mural.kicker}</p>
+      <h2 class="mt-3 font-display text-5xl leading-[0.95] text-stone md:text-7xl">{hotel.mural.title}</h2>
+    </div>
+    <div class="space-y-4 text-lg leading-relaxed text-stone/85">
+      <p>{hotel.mural.lede}</p>
+      <p>{hotel.mural.made}</p>
+      <p>{hotel.mural.story}</p>
+      <p>{hotel.mural.logo}</p>
+      <p>{hotel.mural.visit}</p>
+    </div>
+  </div>
+  <MuralTour
+    client:visible
+    src={image.src}
+    width={image.attributes.width ?? 1665}
+    height={image.attributes.height ?? 250}
+    alt={alts.fachada}
+    stops={stops}
+  />
+</section>

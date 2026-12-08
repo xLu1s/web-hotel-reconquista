@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import Photo from "../components/Photo.astro";
+import Arch from "../components/Arch.astro";
+import BookingBar from "../components/BookingBar.astro";
+import Since from "../components/sections/Since.astro";
+import RoomsBand from "../components/sections/RoomsBand.astro";
+import Restaurant from "../components/sections/Restaurant.astro";
+import Mural from "../components/sections/Mural.astro";
+import Wellness from "../components/sections/Wellness.astro";
+import Events from "../components/sections/Events.astro";
+import Alcoy from "../components/sections/Alcoy.astro";
+import Reviews from "../components/sections/Reviews.astro";
+import Faq from "../components/sections/Faq.astro";
+import Contact from "../components/sections/Contact.astro";
+import { hotel } from "../i18n/es/hotel";
+import { photos, alts } from "../data/photos";
+import { hotelJsonLd } from "../lib/schema";
+---
+
+<Base jsonLd={hotelJsonLd()}>
+  <main id="contenido">
+    <section class="relative min-h-svh bg-iron text-stone">
+      <div class="hero-media" aria-hidden="false">
+        <Photo
+          src={photos.hero}
+          alt={alts.hero}
+          class="kenburns"
+          layout="full-width"
+          widths={[640, 960, 1400, 1800]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-iron via-iron/35 to-iron/10"></div>
+      <div class="relative z-10 flex min-h-svh flex-col justify-end px-5 pt-24 pb-28 md:px-12 md:pb-36">
+        <p class="label text-balance tracking-[0.14em] text-mustard sm:tracking-[0.22em]">{hotel.hero.kicker}</p>
+        <h1 class="mt-4 max-w-4xl font-display text-6xl leading-[0.88] text-stone md:text-8xl">
+          <span class="block">{hotel.hero.title[0]}</span>
+          <span class="block italic">{hotel.hero.title[1]}</span>
+        </h1>
+        <p class="mt-5 max-w-md text-lg text-stone/85">{hotel.hero.lede}</p>
+      </div>
+    </section>
+    <BookingBar />
+    <Since />
+    <Arch />
+    <RoomsBand />
+    <Arch />
+    <Restaurant />
+    <Mural />
+    <Wellness />
+    <Arch />
+    <Events />
+    <Alcoy />
+    <Reviews />
+    <Faq />
+    <Contact />
+  </main>
+</Base>

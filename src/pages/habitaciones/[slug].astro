@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
+import { photos, alts } from "../../data/photos";
+import { hotel } from "../../i18n/es/hotel";
+import { getRoom, roomPriceLabel, rooms } from "../../i18n/es/rooms";
+import { bookingHref } from "../../lib/booking";
+import { path } from "../../lib/paths";
+
+export function getStaticPaths() {
+  return rooms.map((room) => ({ params: { slug: room.slug } }));
+}
+
+const { slug } = Astro.params;
+const room = getRoom(slug ?? "");
+if (!room) {
+  throw new Error(`Habitación desconocida: ${slug}`);
+}
+
+const title = `${room.name} · Hotel Reconquista`;
+const description = room.description;
+---
+
+<Base title={title} description={description}>
+  <main id="contenido" class="bg-stone px-5 pt-28 pb-24 md:px-8">
+    <article class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <a href={path("/habitaciones/")} class="link-forged label text-olive">Habitaciones</a>
+        <p data-room-number class="mt-6 font-display text-6xl text-rust">{room.number}</p>
+        <h1 class="mt-2 font-display text-5xl leading-[0.95] md:text-7xl">{room.name}</h1>
+        <p class="mt-4 text-xl">{room.capacityLabel}</p>
+        <p class="text-olive">{room.beds}</p>
+        <p class="mt-4">{roomPriceLabel}</p>
+        <hr class="my-6 border-iron" />
+        <p class="text-lg leading-relaxed">{room.description}</p>
+        {
+          room.extras.length > 0 && (
+            <ul class="mt-4 grid gap-1">
+              {room.extras.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )
+        }
+        <a
+          href={bookingHref()}
+          data-reserve
+          class="mt-8 inline-block bg-rust px-8 py-3 font-label tracking-[0.18em] text-stone uppercase"
+        >
+          {hotel.roomsIntro.book}
+        </a>
+        <p class="mt-4 max-w-md text-sm text-iron/70">{hotel.booking.note}</p>
+      </div>
+      <div class="grid gap-4">
+        {
+          room.gallery.map((key) => (
+            <Photo
+              src={photos[key as keyof typeof photos]}
+              alt={alts[key as keyof typeof alts]}
+              class="w-full object-cover"
+              widths={[640, 1100, 1600]}
+              sizes="(min-width: 768px) 45vw, 100vw"
+            />
+          ))
+        }
+      </div>
+    </article>
+  </main>
+</Base>

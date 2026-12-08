@@ -1,0 +1,31 @@
+---
+import { hotel } from "../../i18n/es/hotel";
+
+const map =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3113.719637842131!2d-0.4787416843880358!3d38.70128386608466!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd61864e5a1e4081%3A0xd47819bfc0bff84!2sHotel%20Reconquista!5e0!3m2!1ses!2ses!4v1575909112882!5m2!1ses!2ses";
+---
+
+<section id="contacto" class="scroll-mt-24 md:scroll-mt-56 bg-stone">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
+    <div>
+      <p class="label text-olive">{hotel.contact.kicker}</p>
+      <h2 class="mt-3 font-display text-5xl leading-[0.95] md:text-6xl">{hotel.contact.title}</h2>
+      <p class="mt-3 text-lg">{hotel.contact.place}</p>
+      <p class="mt-8 text-2xl" data-phone>{hotel.contact.phone}</p>
+      <p class="mt-2">
+        <a class="link-forged" href={`mailto:${hotel.contact.email}`}>{hotel.contact.email}</a>
+      </p>
+      <p class="mt-6 max-w-md leading-relaxed text-iron/80">{hotel.contact.pay}</p>
+      <p class="mt-4 max-w-md leading-relaxed text-iron/80">{hotel.contact.parking}</p>
+      <p class="mt-4 max-w-md text-iron/80">{hotel.contact.access}</p>
+      <p class="mt-2 max-w-md text-iron/80">{hotel.contact.pets}</p>
+    </div>
+    <iframe
+      title={hotel.contact.mapTitle}
+      src={map}
+      class="min-h-80 w-full border-0"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+</section>

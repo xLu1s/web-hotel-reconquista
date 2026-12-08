@@ -1,0 +1,13 @@
+---
+import FaqAccordion from "../ui/FaqAccordion";
+import { hotel } from "../../i18n/es/hotel";
+import { faq } from "../../i18n/es/faq";
+---
+
+<section id="faq" class="scroll-mt-24 md:scroll-mt-56 bg-stone px-5 py-20 md:px-8 md:py-28">
+  <div class="mx-auto max-w-7xl">
+    <p class="label text-olive">{hotel.faq.kicker}</p>
+    <h2 class="mt-3 mb-10 font-display text-5xl leading-[0.95] md:text-7xl">{hotel.faq.title}</h2>
+    <FaqAccordion client:visible items={faq.map((item) => ({ ...item }))} />
+  </div>
+</section>

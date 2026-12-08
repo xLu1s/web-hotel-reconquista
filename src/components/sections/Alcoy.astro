@@ -1,0 +1,38 @@
+---
+import Photo from "../Photo.astro";
+import { hotel } from "../../i18n/es/hotel";
+import { photos, alts } from "../../data/photos";
+---
+
+<section id="alcoy" class="scroll-mt-24 md:scroll-mt-56 bg-olive text-stone">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
+    <div>
+      <p class="label text-stone">{hotel.alcoy.kicker}</p>
+      <h2 class="mt-3 font-display text-5xl leading-[0.95] md:text-7xl">{hotel.alcoy.title}</h2>
+      <p class="mt-6 text-lg leading-relaxed text-stone">{hotel.alcoy.body}</p>
+      <h3 class="mt-8 font-display text-3xl">{hotel.alcoy.bridgeTitle}</h3>
+      <p class="mt-3 leading-relaxed text-stone">{hotel.alcoy.bridge}</p>
+      <p class="mt-3 text-stone">{hotel.alcoy.parks}</p>
+    </div>
+    <div class="grid gap-4">
+      <div class="parallax-frame relative h-80 overflow-hidden">
+        <Photo
+          src={photos.ciudad}
+          alt={alts.ciudad}
+          class="parallax-img h-full w-full object-cover"
+          pictureClass="block h-full w-full"
+          layout="full-width"
+          widths={[700, 1200]}
+          sizes="(min-width: 768px) 45vw, 100vw"
+        />
+      </div>
+      <Photo
+        src={photos["puente-obra"]}
+        alt={alts["puente-obra"]}
+        class="w-full object-cover"
+        widths={[700, 1200]}
+        sizes="(min-width: 768px) 45vw, 100vw"
+      />
+    </div>
+  </div>
+</section>

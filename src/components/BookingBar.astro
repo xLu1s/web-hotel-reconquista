@@ -1,0 +1,42 @@
+---
+import { hotel } from "../i18n/es/hotel";
+import { bookingHref } from "../lib/booking";
+
+const href = bookingHref();
+const guests = [1, 2, 3, 4];
+---
+
+<div
+  class="sticky top-16 z-30 hidden border-y border-mustard/40 bg-iron text-stone scheme-dark md:block"
+  data-booking-bar
+>
+  <div class="mx-auto grid max-w-7xl grid-cols-[1fr_1fr_1fr_auto] items-end gap-4 px-8 py-3">
+    <label class="grid gap-1">
+      <span class="label text-mustard">{hotel.booking.checkIn}</span>
+      <input
+        type="date"
+        class="border-b border-stone/30 bg-transparent py-1 text-stone outline-none"
+        data-booking-fields
+      />
+    </label>
+    <label class="grid gap-1">
+      <span class="label text-mustard">{hotel.booking.checkOut}</span>
+      <input type="date" class="border-b border-stone/30 bg-transparent py-1 text-stone outline-none" />
+    </label>
+    <label class="grid gap-1">
+      <span class="label text-mustard">{hotel.booking.guests}</span>
+      <select class="border-b border-stone/30 bg-iron py-1 text-stone outline-none">
+        {guests.map((count) => <option value={count}>{hotel.booking.guestOption(count)}</option>)}
+      </select>
+    </label>
+    <a
+      href={href}
+      data-reserve
+      class="bg-rust px-8 py-3 text-center font-label text-base tracking-[0.18em] text-stone uppercase"
+    >
+      {hotel.booking.reserve}
+    </a>
+    <p class="col-span-4 text-sm text-stone/65">{hotel.booking.note}</p>
+  </div>
+</div>
+

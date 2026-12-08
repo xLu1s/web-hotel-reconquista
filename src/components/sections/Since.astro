@@ -1,0 +1,53 @@
+---
+import Photo from "../Photo.astro";
+import { hotel } from "../../i18n/es/hotel";
+import { photos, alts } from "../../data/photos";
+---
+
+<section id="desde-1968" class="scroll-mt-24 md:scroll-mt-56 bg-stone">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-[1.1fr_0.9fr] md:px-8 md:py-28">
+    <div class="reveal">
+      <p class="label text-olive">{hotel.since.kicker}</p>
+      <h2 class="mt-3 max-w-xl font-display text-5xl leading-[0.95] md:text-7xl">{hotel.since.title}</h2>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed">{hotel.since.body}</p>
+      <p class="mt-4 max-w-xl text-iron/80">{hotel.since.luggage}</p>
+    </div>
+    <div class="reveal overflow-hidden">
+      <Photo
+        src={photos.lobby}
+        alt={alts.lobby}
+        class="h-full max-h-[32rem] w-full object-cover"
+        widths={[640, 960, 1400]}
+        sizes="(min-width: 768px) 40vw, 100vw"
+      />
+    </div>
+  </div>
+  <dl class="mx-auto grid max-w-7xl grid-cols-2 border-y border-iron/15 md:grid-cols-4">
+    {
+      hotel.since.facts.map((fact) => (
+        <div class="border-iron/15 px-5 py-6 md:border-l md:px-8 first:md:border-l-0">
+          <dt class="font-display text-4xl md:text-5xl">{fact.value}</dt>
+          <dd class="label mt-2 text-olive">{fact.label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="mx-auto max-w-7xl px-5 py-20 md:px-8">
+    <p class="label text-olive">{hotel.day.kicker}</p>
+    <h2 class="mt-3 max-w-2xl font-display text-4xl leading-tight md:text-6xl">{hotel.day.title}</h2>
+    <p class="mt-4 max-w-2xl text-iron/75">{hotel.day.note}</p>
+    <ol class="mt-12 border-l border-iron/25" data-day>
+      {
+        hotel.day.moments.map((moment) => (
+          <li class="grid grid-cols-[5.5rem_1fr] gap-4 py-5 pl-6">
+            <p class="label text-rust">{moment.time ?? ""}</p>
+            <div>
+              <h3 class="font-display text-2xl">{moment.title}</h3>
+              <p class="mt-1 max-w-2xl text-iron/80">{moment.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
