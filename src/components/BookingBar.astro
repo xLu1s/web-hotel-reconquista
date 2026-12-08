@@ -2,95 +2,59 @@
 import { hotel } from "../i18n/es/hotel";
 import { bookingHref } from "../lib/booking";
 
-interface Props {
-  idPrefix?: string;
-}
-
-const { idPrefix = "reserva" } = Astro.props;
 const href = bookingHref();
 const guests = [1, 2, 3, 4];
 ---
 
-<div class="contents">
-  <div class="booking-bar border-t border-mustard/50 bg-iron text-stone" data-booking-bar>
-    <div class="mx-auto grid h-full w-full max-w-7xl grid-cols-[1fr_1fr_1fr_auto] items-center gap-5 px-8">
-      <label class="grid gap-1" for={`${idPrefix}-entrada`}>
+<div class="contents" lang="es">
+  <div class="booking-bar text-stone" data-booking-bar lang="es">
+    <div class="booking-fields">
+      <label class="booking-field" for="reserva-entrada">
         <span class="label text-mustard">{hotel.booking.checkIn}</span>
-        <input
-          id={`${idPrefix}-entrada`}
-          type="date"
-          class="h-9 border-b border-stone/30 bg-transparent text-stone outline-none"
-          data-booking-fields
-        />
+        <input id="reserva-entrada" lang="es" type="date" class="booking-control" data-booking-fields />
       </label>
-      <label class="grid gap-1" for={`${idPrefix}-salida`}>
+      <label class="booking-field" for="reserva-salida">
         <span class="label text-mustard">{hotel.booking.checkOut}</span>
-        <input
-          id={`${idPrefix}-salida`}
-          type="date"
-          class="h-9 border-b border-stone/30 bg-transparent text-stone outline-none"
-        />
+        <input id="reserva-salida" lang="es" type="date" class="booking-control" />
       </label>
-      <label class="grid gap-1" for={`${idPrefix}-huespedes`}>
+      <label class="booking-field" for="reserva-huespedes">
         <span class="label text-mustard">{hotel.booking.guests}</span>
-        <select id={`${idPrefix}-huespedes`} class="h-9 border-b border-stone/30 bg-iron text-stone outline-none">
+        <select id="reserva-huespedes" lang="es" class="booking-control">
           {guests.map((count) => <option value={count}>{hotel.booking.guestOption(count)}</option>)}
         </select>
       </label>
-      <a
-        href={href}
-        data-reserve
-        class="bg-rust px-8 py-3 text-center font-label text-base font-medium tracking-[0.16em] text-stone uppercase"
-      >
-        {hotel.booking.reserve}
-      </a>
+      <a href={href} data-reserve class="booking-submit">{hotel.booking.reserve}</a>
     </div>
     <p class="sr-only">{hotel.booking.note}</p>
   </div>
 
-  <button
-    type="button"
-    class="booking-mobile bg-rust font-label text-base font-medium tracking-[0.18em] text-stone uppercase"
-    popovertarget="reserva-hoja"
-    data-mobile-reserve
-  >
+  <button type="button" class="booking-mobile" popovertarget="reserva-hoja" data-mobile-reserve>
     {hotel.booking.reserve}
   </button>
 
-  <div id="reserva-hoja" popover="auto" data-booking-sheet class="text-stone">
+  <div id="reserva-hoja" popover="auto" data-booking-sheet lang="es">
     <div class="mb-4 flex items-center justify-between gap-4">
-      <p class="label text-mustard">{hotel.booking.reserve}</p>
-      <button
-        type="button"
-        class="label text-stone"
-        popovertarget="reserva-hoja"
-        popovertargetaction="hide"
-      >
+      <p class="font-display text-3xl normal-case tracking-normal">{hotel.booking.reserve}</p>
+      <button type="button" class="label text-stone" popovertarget="reserva-hoja" popovertargetaction="hide">
         Cerrar
       </button>
     </div>
     <div class="grid gap-4">
       <label class="grid gap-1" for="hoja-entrada">
         <span class="label text-mustard">{hotel.booking.checkIn}</span>
-        <input id="hoja-entrada" type="date" class="h-11 border-b border-stone/30 bg-transparent text-stone outline-none" />
+        <input id="hoja-entrada" lang="es" type="date" class="booking-control" />
       </label>
       <label class="grid gap-1" for="hoja-salida">
         <span class="label text-mustard">{hotel.booking.checkOut}</span>
-        <input id="hoja-salida" type="date" class="h-11 border-b border-stone/30 bg-transparent text-stone outline-none" />
+        <input id="hoja-salida" lang="es" type="date" class="booking-control" />
       </label>
       <label class="grid gap-1" for="hoja-huespedes">
         <span class="label text-mustard">{hotel.booking.guests}</span>
-        <select id="hoja-huespedes" class="h-11 border-b border-stone/30 bg-iron text-stone outline-none">
+        <select id="hoja-huespedes" lang="es" class="booking-control">
           {guests.map((count) => <option value={count}>{hotel.booking.guestOption(count)}</option>)}
         </select>
       </label>
-      <a
-        href={href}
-        data-reserve
-        class="mt-2 bg-rust py-3 text-center font-label text-base font-medium tracking-[0.16em] text-stone uppercase"
-      >
-        {hotel.booking.reserve}
-      </a>
+      <a href={href} data-reserve class="booking-submit mt-1 w-full">{hotel.booking.reserve}</a>
       <p class="text-sm leading-relaxed text-stone/80">{hotel.booking.note}</p>
     </div>
   </div>

@@ -10,12 +10,14 @@ interface Props {
   title?: string;
   description?: string;
   jsonLd?: Record<string, unknown>;
+  overlay?: boolean;
 }
 
 const {
   title = hotel.meta.title,
   description = hotel.meta.description,
   jsonLd,
+  overlay = true,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -60,8 +62,37 @@ const og = new URL(path("/og.jpg"), Astro.site);
     >
       {hotel.a11y.skip}
     </a>
-    <Header />
+    <Header overlay={overlay} />
     <slot />
+    <script is:inline>
+      (function () {
+        var header = document.querySelector("[data-site-header]");
+        if (!header || header.dataset.state === "solid") return;
+        var hero = document.querySelector(".page-hero");
+        if (!hero) {
+          header.dataset.state = "solid";
+          return;
+        }
+        var frame = 0;
+        function apply() {
+          var past = hero.getBoundingClientRect().bottom <= header.offsetHeight + 1;
+          var next = past ? "solid" : "overlay";
+          if (header.dataset.state !== next) header.dataset.state = next;
+        }
+        apply();
+        addEventListener(
+          "scroll",
+          function () {
+            if (frame) return;
+            frame = requestAnimationFrame(function () {
+              frame = 0;
+              apply();
+            });
+          },
+          { passive: true },
+        );
+      })();
+    </script>
     <Footer />
     <BookingBar />
   </body>
