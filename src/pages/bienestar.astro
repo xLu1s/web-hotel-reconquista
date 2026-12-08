@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Wellness from "../components/sections/Wellness.astro";
+import { photos, alts } from "../data/photos";
+
+const title = "Bienestar y discoteca · Hotel Reconquista";
+const description =
+  "Gimnasio, sauna, jacuzzi y discoteca interna del Hotel Reconquista, en Alcoy.";
+---
+
+<Base title={title} description={description}>
+  <main id="contenido">
+    <PageHero
+      image={photos.disco}
+      alt={alts.disco}
+      kicker="La casa"
+      title="Bienestar"
+      italic="y discoteca"
+    />
+    <Wellness />
+  </main>
+</Base>

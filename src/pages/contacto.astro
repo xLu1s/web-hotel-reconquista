@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Contact from "../components/sections/Contact.astro";
+import { photos, alts } from "../data/photos";
+
+const title = "Contacto · Hotel Reconquista";
+const description =
+  "Hotel Reconquista, avenida del Pont de Sant Jordi 1, Alcoy. Teléfono +34 96 533 09 00. Reserva online y pago a la llegada.";
+---
+
+<Base title={title} description={description}>
+  <main id="contenido">
+    <PageHero
+      image={photos.hero}
+      alt={alts.hero}
+      kicker="Llegar"
+      title="Contacto"
+      italic="Pont de Sant Jordi, 1"
+    />
+    <Contact />
+  </main>
+</Base>

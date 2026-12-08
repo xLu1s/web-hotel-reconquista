@@ -101,6 +101,26 @@ describe("schema", () => {
   });
 });
 
+describe("secciones", () => {
+  it("da a cada parte del hotel su propia página, sin teléfono en la portada", () => {
+    expect(hotel.chapters.map((chapter) => chapter.href)).toEqual([
+      "/el-hotel/",
+      "/habitaciones/",
+      "/restaurante/",
+      "/el-mural/",
+      "/bienestar/",
+      "/eventos/",
+      "/alcoy/",
+      "/contacto/",
+    ]);
+    expect(hotel.nav.map((item) => item.href)).toEqual(hotel.chapters.map((chapter) => chapter.href));
+    for (const chapter of hotel.chapters) {
+      expect(chapter.text.includes("+34")).toBe(false);
+      expect(chapter.text.includes("@")).toBe(false);
+    }
+  });
+});
+
 describe("i18n", () => {
   it("deja el español como única lengua y el diccionario listo para otra", () => {
     expect(getDictionary("es").locale).toBe("es");

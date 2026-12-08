@@ -21,8 +21,29 @@ test.describe("escritorio", () => {
     await expect(page.locator("[data-mobile-reserve]")).toBeHidden();
   });
 
-  test("las fichas de habitación llevan al detalle", async ({ page }) => {
+  test("la barra queda fija abajo al hacer scroll y en las páginas interiores", async ({ page }) => {
     await page.goto("./");
+    const bar = page.locator("[data-booking-bar]");
+    await expect(bar).toBeVisible();
+    const before = await bar.boundingBox();
+    const viewport = page.viewportSize();
+    if (!before || !viewport) throw new Error("sin caja de la barra");
+    expect(before.y + before.height).toBeGreaterThan(viewport.height - 8);
+    await page.evaluate(() => window.scrollTo(0, 1400));
+    const after = await bar.boundingBox();
+    if (!after) throw new Error("la barra desapareció");
+    expect(Math.abs(after.y - before.y)).toBeLessThan(2);
+    await page.goto("./el-hotel/");
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await expect(page.locator("[data-booking-bar]")).toBeVisible();
+    const inner = await page.locator("[data-booking-bar]").boundingBox();
+    const innerViewport = page.viewportSize();
+    if (!inner || !innerViewport) throw new Error("sin caja interior");
+    expect(inner.y + inner.height).toBeGreaterThan(innerViewport.height - 8);
+  });
+
+  test("las fichas de habitación llevan al detalle", async ({ page }) => {
+    await page.goto("./habitaciones/");
     const cards = page.locator("[data-room-card]");
     await expect(cards).toHaveCount(6);
     await expect(cards.nth(0).locator("[data-room-number]")).toHaveText("01");
@@ -34,7 +55,7 @@ test.describe("escritorio", () => {
   });
 
   test("la FAQ se abre", async ({ page }) => {
-    await page.goto("./");
+    await page.goto("./el-hotel/");
     const question = page.getByRole("button", { name: /Cuántas habitaciones/ });
     await question.scrollIntoViewIfNeeded();
     await question.click();
@@ -45,25 +66,35 @@ test.describe("escritorio", () => {
 test.describe("móvil", () => {
   test.skip(({ viewport }) => Boolean(viewport && viewport.width >= 800), "solo móvil");
 
-  test("el botón fijo de reserva sustituye a la barra", async ({ page }) => {
+  test("reservar abre una hoja con fechas y huéspedes", async ({ page }) => {
     await page.goto("./");
-    const mobile = page.locator("[data-mobile-reserve]");
-    await expect(mobile).toBeVisible();
-    await expect(mobile).toHaveAttribute("href", BOOKING);
     await expect(page.locator("[data-booking-bar]")).toBeHidden();
+    const opener = page.locator("[data-mobile-reserve]");
+    await expect(opener).toBeVisible();
+    await opener.click();
+    const sheet = page.locator("[data-booking-sheet]");
+    await expect(sheet).toBeVisible();
+    await expect(sheet.locator('input[type="date"]')).toHaveCount(2);
+    await expect(sheet.locator("select")).toBeVisible();
+    await expect(sheet.locator("[data-reserve]")).toHaveAttribute("href", BOOKING);
+    await page.goto("./restaurante/");
+    await page.locator("[data-mobile-reserve]").click();
+    await expect(page.locator("[data-booking-sheet]")).toBeVisible();
   });
 
   test("no hay llamada ni WhatsApp", async ({ page }) => {
     await page.goto("./");
     await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
     await expect(page.locator('a[href*="wa.me"], a[href*="whatsapp"]')).toHaveCount(0);
+    await page.goto("./contacto/");
     await expect(page.locator("#contacto")).toContainText("+34 96 533 09 00");
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   });
 });
 
 test("el movimiento reducido apaga el ken burns y muestra el mural quieto", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("./");
+  await page.goto("./el-mural/");
   await expect(page.locator("html")).toHaveAttribute("data-reduced-motion", "true");
   const animation = await page.locator(".kenburns").evaluate((element) => getComputedStyle(element).animationName);
   expect(animation).toBe("none");

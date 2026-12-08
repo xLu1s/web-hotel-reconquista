@@ -2,20 +2,30 @@
 import Photo from "../Photo.astro";
 import { hotel } from "../../i18n/es/hotel";
 import { photos, alts } from "../../data/photos";
+
+interface Props {
+  banner?: boolean;
+}
+
+const { banner = true } = Astro.props;
 ---
 
-<section id="restaurante" class="scroll-mt-24 md:scroll-mt-56 bg-stone">
-  <div class="parallax-frame relative h-[70vh] min-h-[28rem]">
-    <Photo
-      src={photos.puente}
-      alt={alts.puente}
-      class="parallax-img h-full w-full object-cover"
-      pictureClass="absolute inset-0 block h-full w-full"
-      layout="full-width"
-      widths={[800, 1200, 1800]}
-      sizes="100vw"
-    />
-  </div>
+<section id="restaurante" class="scroll-mt-20 bg-stone">
+  {
+    banner && (
+      <div class="parallax-frame relative h-[70vh] min-h-[28rem]">
+        <Photo
+          src={photos.puente}
+          alt={alts.puente}
+          class="parallax-img h-full w-full object-cover"
+          pictureClass="absolute inset-0 block h-full w-full"
+          layout="full-width"
+          widths={[800, 1200, 1800]}
+          sizes="100vw"
+        />
+      </div>
+    )
+  }
   <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-2 md:px-8 md:py-28">
     <div>
       <p class="label text-olive">{hotel.restaurant.kicker}</p>

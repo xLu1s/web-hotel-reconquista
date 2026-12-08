@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Events from "../components/sections/Events.astro";
+import { photos, alts } from "../data/photos";
+
+const title = "Eventos y business · Hotel Reconquista";
+const description =
+  "Salas del Hotel Reconquista en Alcoy: Despacho, Els musics, El Fester y Jaume I, con medios audiovisuales.";
+---
+
+<Base title={title} description={description}>
+  <main id="contenido">
+    <PageHero
+      image={photos.business}
+      alt={alts.business}
+      kicker="Reuniones"
+      title="Eventos"
+      italic="y business"
+    />
+    <Events />
+  </main>
+</Base>

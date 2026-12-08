@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Mural from "../components/sections/Mural.astro";
+import { photos, alts } from "../data/photos";
+
+const title = "El mural · Hotel Reconquista";
+const description =
+  "El Mural de la Reconquista, relieve de hierro de José Gonzalvo de 1967, de unos 32 por 6 metros, en la fachada del hotel.";
+---
+
+<Base title={title} description={description}>
+  <main id="contenido">
+    <PageHero
+      image={photos.hero}
+      alt={alts.hero}
+      kicker="Gonzalvo · 1967"
+      title="El mural"
+      italic="La batalla de 1276"
+    />
+    <Mural />
+  </main>
+</Base>

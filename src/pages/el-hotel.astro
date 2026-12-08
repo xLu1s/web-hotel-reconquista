@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Since from "../components/sections/Since.astro";
+import Faq from "../components/sections/Faq.astro";
+import { photos, alts } from "../data/photos";
+
+const title = "El hotel · Hotel Reconquista";
+const description =
+  "Hotel Reconquista, en Alcoy desde 1968. 96 habitaciones, dos junior suites, check-in desde las 16:00 y check-out hasta las 12:00.";
+---
+
+<Base title={title} description={description}>
+  <main id="contenido">
+    <PageHero
+      image={photos.lobby}
+      alt={alts.lobby}
+      kicker="Desde 1968"
+      title="El hotel"
+      italic="Un clásico de ciudad"
+      lede="Amabilidad y buen trato, en el centro de Alcoy."
+    />
+    <Since />
+    <Faq />
+  </main>
+</Base>

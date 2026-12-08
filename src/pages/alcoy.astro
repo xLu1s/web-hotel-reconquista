@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Alcoy from "../components/sections/Alcoy.astro";
+import { photos, alts } from "../data/photos";
+
+const title = "Alcoy · Hotel Reconquista";
+const description =
+  "Alcoy, la ciudad de los puentes. El Hotel Reconquista está junto al Pont de Sant Jordi, entre la ruta modernista y los parques.";
+---
+
+<Base title={title} description={description}>
+  <main id="contenido">
+    <PageHero
+      image={photos.ciudad}
+      alt={alts.ciudad}
+      kicker="La ciudad"
+      title="Alcoy"
+      italic="Ciudad de los puentes"
+    />
+    <Alcoy />
+  </main>
+</Base>

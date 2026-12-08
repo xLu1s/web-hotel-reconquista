@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Restaurant from "../components/sections/Restaurant.astro";
+import { photos, alts } from "../data/photos";
+
+const title = "Restaurante · Hotel Reconquista";
+const description =
+  "Restaurante Sant Jordi del Hotel Reconquista: cocina mediterránea y platos de Alcoy, con vistas al Pont de Sant Jordi.";
+---
+
+<Base title={title} description={description}>
+  <main id="contenido">
+    <PageHero
+      image={photos.puente}
+      alt={alts.puente}
+      kicker="La mesa"
+      title="Restaurante"
+      italic="Vistas al puente"
+    />
+    <Restaurant banner={false} />
+  </main>
+</Base>
